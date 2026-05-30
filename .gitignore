@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local dataset is about 3.1 GB; keep it outside normal Git history.
+data/
+
+# Local/editor files
+.env
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
