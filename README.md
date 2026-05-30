@@ -5,6 +5,12 @@ household, bathroom, kitchen, workshop, and miscellaneous activities. The model
 combines wearable IMU data with audio log-mel spectrograms, then uses learned
 gates to control how much each modality contributes to the final prediction.
 
+This work is based on the SAMoSA project from CMU's SMASH Lab:
+https://github.com/cmusmashlab/SAMoSA. SAMoSA stands for "Sensing Activities
+with Motion and Subsampled Audio" and provides the original dataset format,
+activity recognition task framing, and multimodal motion/audio foundation used
+by this project.
+
 The current inference setup is configured for a 6-axis IMU model using
 accelerometer and gyroscope channels at 50 Hz plus audio at 16 kHz. It predicts
 one of 27 activity classes over 3-second windows.
@@ -42,6 +48,13 @@ cloud storage, or a dataset release artifact if it needs to be shared.
 The training notebook reports validation accuracy around 98.25% on its
 validation split, with mean validation gates near 0.19 for IMU and 0.18 for
 audio.
+
+## Current Status
+
+The model is trained from SAMoSA-style motion and audio data, but live Pixel
+Watch sensor streams can be noisier and may not match the training distribution.
+Real-time predictions currently need more calibration, filtering, and/or
+fine-tuning on Pixel Watch data before they should be treated as robust.
 
 ## Activity Classes
 
